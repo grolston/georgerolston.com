@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>WHOIS via RDAP — George Rolston</title>
+	<meta name="description" content="Modern WHOIS lookups over RDAP for domains, IP addresses and AS numbers: registrar, dates, status, name servers and contacts, straight from the registry." />
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#080c15" />
+	<link rel="canonical" href="https://www.georgerolston.com/tools/whois-rdap/" />
+	<link rel="icon" href="/favicon.ico" sizes="any" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="WHOIS via RDAP — George Rolston" />
+	<meta property="og:description" content="Modern WHOIS lookups over RDAP for domains, IP addresses and AS numbers: registrar, dates, status, name servers and contacts, straight from the registry." />
+	<meta property="og:url" content="https://www.georgerolston.com/tools/whois-rdap/" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="/tools/assets/tools.css" />
+</head>
+<body>
+	<div class="backdrop" aria-hidden="true"><div class="glow a"></div><div class="glow c"></div><div class="glow b"></div></div>
+
+	<header class="wrap topbar">
+		<a class="home" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />George Rolston</a>
+		<span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">WHOIS via RDAP</span>
+	</header>
+
+	<main class="wrap">
+		<span class="badge">Network</span>
+		<h1>WHOIS <span class="grad">via RDAP</span></h1>
+		<p class="lead">RDAP is the structured, JSON-based successor to WHOIS. Look up who a domain, IP range or autonomous system is registered to, straight from the authoritative registry.</p>
+		<noscript><p class="msg" data-state="warn">This tool runs entirely in your browser and needs JavaScript switched on.</p></noscript>
+		<section class="panel">
+			<form id="lookup" class="row" novalidate>
+				<div class="grow"><label for="q">Domain, IP address or AS number</label><input type="text" id="q" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="example.com, 8.8.8.8 or AS15169" /></div>
+				<div class="fit"><button class="btn primary" type="submit" id="go">Look up</button></div>
+			</form>
+		</section>
+		<div id="result"></div>
+
+		<section class="notes" aria-labelledby="limits">
+			<h2 id="limits">Limitations and privacy</h2>
+			<ul>
+				<li><strong>Queries go to rdap.org</strong>, a public redirector that forwards your browser to the registry responsible for the name or address (Verisign, ARIN, RIPE NCC and so on). Those servers see your IP address and what you looked up.</li>
+				<li><strong>Not every domain ending supports RDAP.</strong> All generic endings (.com, .org, .dev&hellip;) do, but a number of country-code registries still offer only classic WHOIS, which browsers cannot speak. Those show as &ldquo;no record found&rdquo;.</li>
+				<li><strong>Contact details are usually redacted.</strong> Privacy rules mean most registrant names, emails and addresses are withheld. For .com and .net the registry holds only a thin record; the registrar holds the rest, and many registrar servers do not accept requests from web pages, so this tool links to that record rather than fetching it.</li>
+				<li><strong>Some registries block browser requests</strong> or rate-limit heavily. When that happens you get a direct link to open the raw record in a new tab.</li>
+				<li><strong>Subdomains are trimmed.</strong> Registries only know registrable names, so <code>www.example.co.uk</code> is looked up as <code>example.co.uk</code>.</li>
+			</ul>
+		</section>
+	</main>
+
+	<footer class="wrap">
+		<ul class="more" id="more"><li><a href="/tools/">All tools</a></li></ul>
+		&copy; <span id="year">2026</span> George Rolston
+	</footer>
+
+	<script src="/tools/assets/tools.js"></script>
+	<script src="/tools/assets/whois-rdap.js"></script>
+</body>
+</html>

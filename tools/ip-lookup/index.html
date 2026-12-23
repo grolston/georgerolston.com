@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>IP Lookup — George Rolston</title>
+	<meta name="description" content="Look up any public IP address: owner, network, location, open ports and known vulnerabilities from Shodan, plus VPN, Tor, proxy and blocklist checks. Runs in your browser." />
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#080c15" />
+	<link rel="canonical" href="https://www.georgerolston.com/tools/ip-lookup/" />
+	<link rel="icon" href="/favicon.ico" sizes="any" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="IP Lookup — George Rolston" />
+	<meta property="og:description" content="Look up any public IP address: owner, network, location, open ports and known vulnerabilities from Shodan, plus VPN, Tor, proxy and blocklist checks. Runs in your browser." />
+	<meta property="og:url" content="https://www.georgerolston.com/tools/ip-lookup/" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="/tools/assets/tools.css" />
+</head>
+<body>
+	<div class="backdrop" aria-hidden="true"><div class="glow a"></div><div class="glow c"></div><div class="glow b"></div></div>
+
+	<header class="wrap topbar">
+		<a class="home" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />George Rolston</a>
+		<span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">IP Lookup</span>
+	</header>
+
+	<main class="wrap">
+		<span class="badge">Security</span>
+		<h1>IP <span class="grad">Lookup</span></h1>
+		<p class="lead">What is this public IP address? See who operates it, where it sits, what it exposes to the internet, and whether it is a known VPN, Tor exit, proxy, crawler or blocklisted host.</p>
+		<noscript><p class="msg" data-state="warn">This tool runs entirely in your browser and needs JavaScript switched on.</p></noscript>
+		<section class="panel" aria-labelledby="mine-h">
+			<div class="head"><h2 id="mine-h">Your public IP</h2><button type="button" class="btn small" id="recheck">Check again</button></div>
+			<div id="mine"></div>
+		</section>
+
+		<section class="panel" aria-labelledby="look-h">
+			<h2 id="look-h">Look up another IP address</h2>
+			<form id="lookup" class="row" novalidate>
+				<div class="grow"><label for="ip">IPv4 or IPv6 address</label><input type="text" id="ip" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. 8.8.8.8" /></div>
+				<div class="fit"><button class="btn primary" type="submit">Look up</button></div>
+			</form>
+			<div id="result" style="margin-top:1.1rem"></div>
+		</section>
+
+		<section class="notes" aria-labelledby="limits">
+			<h2 id="limits">Limitations and privacy</h2>
+			<ul>
+				<li><strong>Your browser does the asking.</strong> This page has no server. It contacts ipify (to learn your address), ipquery.io and IPLocate (network, location, VPN and proxy flags), Shodan InternetDB (ports and vulnerabilities), rdap.org (registration), Cloudflare or Google DNS-over-HTTPS (reverse DNS, Tor and blocklist checks) and GitHub (a public list of VPN ranges). Those services see your IP address and the address you look up. Loading this page checks your own address automatically.</li>
+				<li><strong>Shodan data is the free summary.</strong> The full Shodan API needs a private key, which cannot be kept secret inside a web page. This tool uses Shodan&rsquo;s keyless InternetDB instead: open ports, hostnames, tags and CVE identifiers, refreshed about weekly. It has no service banners, and vulnerabilities are inferred from software versions, so some may not apply.</li>
+				<li><strong>VPN, proxy and Tor detection is best effort.</strong> Tor exits are reliable because the Tor Project publishes them. VPN detection depends on known provider ranges and will miss private, corporate or residential VPNs, and can flag ordinary hosting addresses.</li>
+				<li><strong>Blocklist coverage is partial.</strong> Lists are queried through public DNS resolvers. Some major lists, including Spamhaus, refuse such queries and are left out. Blocklists and the Tor exit list cover IPv4 only.</li>
+				<li><strong>Free tiers have limits.</strong> A source that has hit its daily limit, or is blocked by a privacy extension, shows as &ldquo;Not available&rdquo; and the verdict is drawn from the remaining sources.</li>
+				<li><strong>Location is approximate.</strong> It reflects where the network is registered or routed, often only to city level, and is frequently wrong for mobile and satellite connections.</li>
+				<li><strong>&ldquo;No known issues&rdquo; is not a clean bill of health.</strong> It means nothing is on record in these sources today.</li>
+			</ul>
+		</section>
+	</main>
+
+	<footer class="wrap">
+		<ul class="more" id="more"><li><a href="/tools/">All tools</a></li></ul>
+		&copy; <span id="year">2026</span> George Rolston
+	</footer>
+
+	<script src="/tools/assets/tools.js"></script>
+	<script src="/tools/assets/ip-lookup.js"></script>
+</body>
+</html>

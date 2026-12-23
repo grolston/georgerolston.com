@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Reverse DNS — George Rolston</title>
+	<meta name="description" content="Reverse DNS (PTR) lookup for IPv4 and IPv6 addresses using in-addr.arpa and ip6.arpa queries over DNS-over-HTTPS, with forward confirmation." />
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#080c15" />
+	<link rel="canonical" href="https://www.georgerolston.com/tools/reverse-dns/" />
+	<link rel="icon" href="/favicon.ico" sizes="any" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Reverse DNS — George Rolston" />
+	<meta property="og:description" content="Reverse DNS (PTR) lookup for IPv4 and IPv6 addresses using in-addr.arpa and ip6.arpa queries over DNS-over-HTTPS, with forward confirmation." />
+	<meta property="og:url" content="https://www.georgerolston.com/tools/reverse-dns/" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="/tools/assets/tools.css" />
+</head>
+<body>
+	<div class="backdrop" aria-hidden="true"><div class="glow a"></div><div class="glow c"></div><div class="glow b"></div></div>
+
+	<header class="wrap topbar">
+		<a class="home" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />George Rolston</a>
+		<span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Reverse DNS</span>
+	</header>
+
+	<main class="wrap">
+		<span class="badge">Network</span>
+		<h1>Reverse <span class="grad">DNS</span></h1>
+		<p class="lead">Find the host name published for an IP address. The address is turned into its <code>in-addr.arpa</code> or <code>ip6.arpa</code> name and queried for PTR records, then each name is checked to see whether it points back.</p>
+		<noscript><p class="msg" data-state="warn">This tool runs entirely in your browser and needs JavaScript switched on.</p></noscript>
+		<section class="panel">
+			<form id="lookup" class="row" novalidate>
+				<div class="grow"><label for="ip">IPv4 or IPv6 address</label><input type="text" id="ip" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. 1.1.1.1 or 2606:4700:4700::1111" /></div>
+				<div class="fit"><button class="btn primary" type="submit" id="go">Look up</button></div>
+			</form>
+			<p class="hint"><button type="button" class="linkbtn" id="mine">Use my public IP address</button></p>
+		</section>
+		<div id="result"></div>
+
+		<section class="notes" aria-labelledby="limits">
+			<h2 id="limits">Limitations and privacy</h2>
+			<ul>
+				<li><strong>Lookups use DNS-over-HTTPS</strong> through Cloudflare, falling back to Google and Control D. That resolver sees your IP address and the address you query. &ldquo;Use my public IP&rdquo; asks ipify.org for your address first.</li>
+				<li><strong>A PTR record is only a claim.</strong> Whoever controls the address block can publish any name. Trust a name only when it is forward-confirmed, meaning the name resolves back to the same address.</li>
+				<li><strong>Private and internal addresses have no public answer.</strong> Ranges such as 10.0.0.0/8 or 192.168.0.0/16 can only be resolved by a DNS server inside that network, which a public web page cannot reach.</li>
+				<li><strong>Answers may be cached.</strong> A recently changed PTR record can take up to its TTL to appear.</li>
+			</ul>
+		</section>
+	</main>
+
+	<footer class="wrap">
+		<ul class="more" id="more"><li><a href="/tools/">All tools</a></li></ul>
+		&copy; <span id="year">2026</span> George Rolston
+	</footer>
+
+	<script src="/tools/assets/tools.js"></script>
+	<script src="/tools/assets/reverse-dns.js"></script>
+</body>
+</html>

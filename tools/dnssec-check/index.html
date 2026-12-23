@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>DNSSEC Check — George Rolston</title>
+	<meta name="description" content="Check whether a domain is DNSSEC-signed and validated. Reads the AD flag from Google, Cloudflare, Control D and DNS.SB over DNS-over-HTTPS and shows the DS and DNSKEY chain." />
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#080c15" />
+	<link rel="canonical" href="https://www.georgerolston.com/tools/dnssec-check/" />
+	<link rel="icon" href="/favicon.ico" sizes="any" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="DNSSEC Check — George Rolston" />
+	<meta property="og:description" content="Check whether a domain is DNSSEC-signed and validated. Reads the AD flag from Google, Cloudflare, Control D and DNS.SB over DNS-over-HTTPS and shows the DS and DNSKEY chain." />
+	<meta property="og:url" content="https://www.georgerolston.com/tools/dnssec-check/" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="/tools/assets/tools.css" />
+</head>
+<body>
+	<div class="backdrop" aria-hidden="true"><div class="glow a"></div><div class="glow c"></div><div class="glow b"></div></div>
+
+	<header class="wrap topbar">
+		<a class="home" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />George Rolston</a>
+		<span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">DNSSEC Check</span>
+	</header>
+
+	<main class="wrap">
+		<span class="badge">Security</span>
+		<h1>DNSSEC <span class="grad">Check</span></h1>
+		<p class="lead">Is this domain protected by DNSSEC? Validating resolvers set the AD (Authenticated Data) flag when they have verified an answer&rsquo;s signatures. This asks several of them and shows the DS and DNSKEY records behind the result.</p>
+		<noscript><p class="msg" data-state="warn">This tool runs entirely in your browser and needs JavaScript switched on.</p></noscript>
+		<section class="panel">
+			<form id="lookup" class="row" novalidate>
+				<div class="grow"><label for="q">Domain name</label><input type="text" id="q" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. cloudflare.com" /></div>
+				<div class="fit"><button class="btn primary" type="submit" id="go">Check</button></div>
+			</form>
+		</section>
+		<div id="result"></div>
+
+		<section class="notes" aria-labelledby="limits">
+			<h2 id="limits">Limitations and privacy</h2>
+			<ul>
+				<li><strong>The verdict is the resolvers&rsquo; word.</strong> This page reads the AD flag reported by Google, Cloudflare, Control D and DNS.SB over HTTPS. It does not verify the cryptographic signatures itself; the trust rests on the secure connection to each resolver.</li>
+				<li><strong>One name, one question.</strong> The check asks for the A record of the exact name you enter. A subdomain delegated to a different provider can have a different result from its parent.</li>
+				<li><strong>Not a full audit.</strong> It does not test signature expiry dates, NSEC3 settings, or each authoritative name server individually. For deep debugging use a dedicated analyser such as DNSViz.</li>
+				<li><strong>Caching applies.</strong> After fixing a DS or key problem, resolvers can keep the old result until its TTL expires.</li>
+				<li><strong>The resolvers see your IP address</strong> and the domain you check.</li>
+			</ul>
+		</section>
+	</main>
+
+	<footer class="wrap">
+		<ul class="more" id="more"><li><a href="/tools/">All tools</a></li></ul>
+		&copy; <span id="year">2026</span> George Rolston
+	</footer>
+
+	<script src="/tools/assets/tools.js"></script>
+	<script src="/tools/assets/dnssec-check.js"></script>
+</body>
+</html>

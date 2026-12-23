@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Linter &amp; Formatter — George Rolston</title>
+	<meta name="description" content="Validate and format JSON or YAML in your browser. Paste, format, see syntax errors with line numbers, and copy the clean result. Nothing is uploaded." />
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#080c15" />
+	<link rel="canonical" href="https://www.georgerolston.com/tools/formatter/" />
+	<link rel="icon" href="/favicon.ico" sizes="any" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Linter &amp; Formatter — George Rolston" />
+	<meta property="og:description" content="Validate and format JSON or YAML in your browser. Paste, format, see syntax errors with line numbers, and copy the clean result. Nothing is uploaded." />
+	<meta property="og:url" content="https://www.georgerolston.com/tools/formatter/" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="/tools/assets/tools.css" />
+</head>
+<body>
+	<div class="backdrop" aria-hidden="true"><div class="glow a"></div><div class="glow c"></div><div class="glow b"></div></div>
+
+	<header class="wrap topbar">
+		<a class="home" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />George Rolston</a>
+		<span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Linter &amp; Formatter</span>
+	</header>
+
+	<main class="wrap">
+		<span class="badge">Everyday</span>
+		<h1>Linter <span class="grad">&amp; Formatter</span></h1>
+		<p class="lead">Paste JSON or YAML, check it for syntax errors and get a cleanly indented version to copy. Parsing happens in this page, so the text you paste is never uploaded.</p>
+		<noscript><p class="msg" data-state="warn">This tool runs entirely in your browser and needs JavaScript switched on.</p></noscript>
+		<section class="panel">
+			<div class="row keep">
+				<div class="fit"><div class="label" id="kind-l">Type</div>
+					<div class="seg" role="radiogroup" aria-labelledby="kind-l">
+						<label><input type="radio" name="kind" value="json" checked /><span>JSON</span></label>
+						<label><input type="radio" name="kind" value="yaml" /><span>YAML</span></label>
+					</div>
+				</div>
+				<div class="fit" style="flex-basis:9rem"><label for="indent">Indent</label>
+					<select id="indent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="tab">Tabs</option></select>
+				</div>
+			</div>
+			<div class="field">
+				<label for="input">Input</label>
+				<textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+			</div>
+			<div class="row keep" style="margin-top:0.9rem">
+				<div class="fit"><button type="button" class="btn primary" id="format">Format</button></div>
+				<div class="fit"><button type="button" class="btn" id="minify">Minify</button></div>
+				<div class="fit"><button type="button" class="btn" id="clear">Clear</button></div>
+			</div>
+			<div id="report"></div>
+		</section>
+
+		<section class="panel" id="out-panel" hidden>
+			<div class="head"><label for="output">Formatted output</label><button type="button" class="btn small" id="copy">Copy</button></div>
+			<textarea id="output" readonly spellcheck="false"></textarea>
+			<p class="hint mono" id="stats" style="font-size:0.75rem"></p>
+		</section>
+
+		<section class="notes" aria-labelledby="limits">
+			<h2 id="limits">Limitations and privacy</h2>
+			<ul>
+				<li><strong>Nothing is uploaded.</strong> Parsing and formatting run in this page, so pasted configuration stays on your device. On a shared computer, clear the box when you are done.</li>
+				<li><strong>This checks syntax, not meaning.</strong> It confirms the text is well-formed JSON or YAML and flags duplicate keys. It does not know the rules of Kubernetes, CloudFormation or any other schema.</li>
+				<li><strong>JSON is strict.</strong> Comments and trailing commas are errors. Whole numbers above 9,007,199,254,740,991 can lose precision, and keys that look like numbers are moved ahead of other keys, because of how browsers store parsed JSON.</li>
+				<li><strong>YAML keeps your comments</strong>, anchors and key order, but spacing, quoting style and blank lines may be normalised. It follows YAML 1.2, so words like <code>yes</code> and <code>on</code> stay as text rather than becoming true.</li>
+				<li><strong>Very large inputs</strong> (tens of megabytes) can make the tab unresponsive while they are processed.</li>
+			</ul>
+		</section>
+	</main>
+
+	<footer class="wrap">
+		<ul class="more" id="more"><li><a href="/tools/">All tools</a></li></ul>
+		&copy; <span id="year">2026</span> George Rolston
+	</footer>
+
+	<script src="/tools/assets/tools.js"></script>
+	<script type="module" src="/tools/assets/formatter.js"></script>
+</body>
+</html>

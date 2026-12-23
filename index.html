@@ -223,6 +223,9 @@
 
 		.links a:hover .brand { color: var(--gold); }
 
+		.links .wide { grid-column: 1 / -1; }
+		.links .brand.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
 		.links .text { display: flex; flex-direction: column; min-width: 0; }
 		.links .name { font-weight: 600; font-size: 1.08rem; line-height: 1.25; }
 
@@ -267,6 +270,7 @@
 		.links li:nth-child(2) { animation-delay: 0.22s; }
 		.links li:nth-child(3) { animation-delay: 0.28s; }
 		.links li:nth-child(4) { animation-delay: 0.34s; }
+		.links li:nth-child(5) { animation-delay: 0.40s; }
 		footer { animation-delay: 0.45s; }
 
 		@keyframes rise {
@@ -359,6 +363,13 @@
 						<svg class="brand" viewBox="0 0 448 512" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 448)" d="M100.28 0h-92.8799v299.1h92.8799v-299.1zM53.79 339.9c-29.7002 0 -53.79 24.5996 -53.79 54.2998c0 29.6914 24.0977 53.79 53.79 53.79s53.79 -24.0986 53.79 -53.79c0 -29.7002 -24.0996 -54.2998 -53.79 -54.2998zM447.9 0h-92.6807v145.6 c0 34.7002 -0.700195 79.2002 -48.29 79.2002c-48.29 0 -55.6895 -37.7002 -55.6895 -76.7002v-148.1h-92.7803v299.1h89.0801v-40.7998h1.2998c12.4004 23.5 42.6904 48.2998 87.8799 48.2998c94 0 111.28 -61.8994 111.28 -142.3v-164.3h-0.0996094z"/></svg>
 						<span class="text"><span class="name">LinkedIn</span><span class="handle">in/george-rolston</span></span>
 						<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+					</a>
+				</li>
+				<li class="wide">
+					<a href="/tools/">
+						<svg class="brand line" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.300a4 4 0 0 0-5.200 5.200L3.800 17.200a1.800 1.800 0 0 0 0 2.500l.5.5a1.800 1.800 0 0 0 2.500 0l5.700-5.700a4 4 0 0 0 5.200-5.200l-2.600 2.600-2.300-.7-.7-2.300z"/></svg>
+						<span class="text"><span class="name">Utilities &amp; Tools</span><span class="handle">IP lookup, DNS checks, password generator and more</span></span>
+						<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
 					</a>
 				</li>
 			</ul>
