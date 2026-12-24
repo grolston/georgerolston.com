@@ -252,6 +252,16 @@
 
 		.links a:hover .arrow { transform: translate(2px, -2px); stroke: var(--gold); }
 
+		/* The featured project: one larger card with a stroke of gold down its edge */
+		.feature { grid-template-columns: minmax(0, 1fr); }
+		.feature + nav .links { margin-top: 1rem; }
+		.feature a { gap: 1.25rem; padding: 1.35rem 1.5rem; }
+		.feature a::before { box-shadow: inset 7px 0 0 var(--gold); }
+		.feature .brand { width: 2.3rem; height: 2.3rem; color: var(--gold); }
+		.feature .label { font-size: 0.86rem; font-style: italic; color: var(--gold); }
+		.feature .name { font-size: 1.4rem; }
+		.feature .about { margin-top: 0.3rem; font-size: 0.95rem; line-height: 1.45; }
+
 		footer {
 			width: 100%;
 			max-width: 46rem;
@@ -264,8 +274,9 @@
 		}
 
 		/* Entrance */
-		.badge, h1, .tagline, .links li, footer { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+		.badge, h1, .tagline, .feature, .links li, footer { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 		.tagline { animation-delay: 0.08s; }
+		.feature { animation-delay: 0.12s; }
 		.links li:nth-child(1) { animation-delay: 0.16s; }
 		.links li:nth-child(2) { animation-delay: 0.22s; }
 		.links li:nth-child(3) { animation-delay: 0.28s; }
@@ -280,7 +291,8 @@
 
 		@media (max-width: 34rem) {
 			main { padding-top: 3rem; }
-			.links { grid-template-columns: 1fr; margin-top: 2.25rem; }
+			.links { grid-template-columns: minmax(0, 1fr); margin-top: 2.25rem; }
+			.links .wide .handle { white-space: normal; }
 		}
 
 		@media (prefers-reduced-motion: reduce) {
@@ -333,6 +345,18 @@
 			<span>DevSecOps</span>
 			<span>Agentic Development</span>
 		</p>
+
+		<section class="links feature" aria-labelledby="featured">
+			<a href="https://grolston.github.io/agent-registry/" rel="noopener">
+				<svg class="brand line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V3.500M5.500 7h13a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM8.800 12v1.500M15.200 12v1.500M9.500 16.500h5"/></svg>
+				<span class="text">
+					<span class="label" id="featured">Featured project</span>
+					<span class="name">Agent Registry</span>
+					<span class="about">AI review agents for GitHub pull requests. Each runs Claude on Amazon Bedrock with its own least-privilege IAM role.</span>
+				</span>
+				<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+			</a>
+		</section>
 
 		<!-- Brand icons: Font Awesome Free (CC BY 4.0), fontawesome.com -->
 		<nav aria-label="Profiles">
