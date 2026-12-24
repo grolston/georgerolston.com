@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Password Generator — George Rolston</title>
+	<meta name="description" content="Generate strong random passwords in your browser. Choose length and character types, then copy with one tap. Nothing is sent or stored." />
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#080c15" />
+	<link rel="canonical" href="https://www.georgerolston.com/tools/password-generator/" />
+	<link rel="icon" href="/favicon.ico" sizes="any" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Password Generator — George Rolston" />
+	<meta property="og:description" content="Generate strong random passwords in your browser. Choose length and character types, then copy with one tap. Nothing is sent or stored." />
+	<meta property="og:url" content="https://www.georgerolston.com/tools/password-generator/" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="/tools/assets/tools.css" />
+</head>
+<body>
+	<div class="backdrop" aria-hidden="true"><div class="glow a"></div><div class="glow c"></div><div class="glow b"></div></div>
+
+	<header class="wrap topbar">
+		<a class="home" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />George Rolston</a>
+		<span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Password Generator</span>
+	</header>
+
+	<main class="wrap">
+		<span class="badge">Everyday</span>
+		<h1>Password <span class="grad">Generator</span></h1>
+		<p class="lead">Strong, random passwords made on your own device using the browser&rsquo;s cryptographic random number generator. Nothing leaves this page.</p>
+		<noscript><p class="msg" data-state="warn">This tool runs entirely in your browser and needs JavaScript switched on.</p></noscript>
+		<section class="panel">
+			<div class="label">Your password</div>
+			<div class="out wrapit big" id="password" aria-live="polite" style="min-height:4.2rem;display:flex;align-items:center">&mdash;</div>
+			<div class="meter" style="margin-top:0.8rem"><i id="meter"></i></div>
+			<p class="hint"><span id="strength" style="color:var(--s,inherit)"></span><span id="note" style="display:block"></span></p>
+			<div class="row keep" style="margin-top:1rem">
+				<div class="fit"><button type="button" class="btn primary" id="copy">Copy</button></div>
+				<div class="fit"><button type="button" class="btn" id="again">Generate another</button></div>
+			</div>
+		</section>
+
+		<section class="panel">
+			<h2>Options</h2>
+			<div class="row keep">
+				<div class="grow"><label for="length">Length</label><input type="range" id="length" min="8" max="64" value="20" /></div>
+				<div class="fit" style="flex-basis:5.5rem"><label for="length-num">Characters</label><input type="number" id="length-num" min="4" max="128" value="20" inputmode="numeric" /></div>
+			</div>
+			<div class="checks" style="margin-top:1rem">
+				<label class="check"><input type="checkbox" id="upper" checked /><span>Uppercase letters<small>A&ndash;Z</small></span></label>
+				<label class="check"><input type="checkbox" id="lower" checked /><span>Lowercase letters<small>a&ndash;z</small></span></label>
+				<label class="check"><input type="checkbox" id="digits" checked /><span>Numbers<small>0&ndash;9</small></span></label>
+				<label class="check"><input type="checkbox" id="symbols" checked /><span>Symbols<small>!@#$%^&amp;*()-_=+[]{};:,.?/</small></span></label>
+				<label class="check"><input type="checkbox" id="plain" /><span>Avoid look-alike characters<small>skips O 0 o I l 1 |</small></span></label>
+			</div>
+		</section>
+
+		<section class="notes" aria-labelledby="limits">
+			<h2 id="limits">Limitations and privacy</h2>
+			<ul>
+				<li><strong>Generated on your device.</strong> Passwords come from <code>crypto.getRandomValues</code>, the browser&rsquo;s cryptographically secure random source. They are never transmitted, saved or logged, and are gone as soon as you leave or reload the page.</li>
+				<li><strong>The clipboard is shared.</strong> Copying puts the password where other apps, clipboard managers and cloud clipboard sync can read it. Paste it into your password manager and then copy something else.</li>
+				<li><strong>Every selected character type appears at least once</strong>, so the result meets typical site rules. If a site rejects certain symbols, untick Symbols or edit the result by hand.</li>
+				<li><strong>The strength figure is an estimate</strong> of entropy for a truly random password of this length and character pool. It does not account for a site storing passwords badly.</li>
+				<li><strong>Use a unique password per site</strong> and keep them in a password manager rather than memorising or reusing them.</li>
+			</ul>
+		</section>
+	</main>
+
+	<footer class="wrap">
+		<ul class="more" id="more"><li><a href="/tools/">All tools</a></li></ul>
+		&copy; <span id="year">2026</span> George Rolston
+	</footer>
+
+	<script src="/tools/assets/tools.js"></script>
+	<script src="/tools/assets/password-generator.js"></script>
+</body>
+</html>

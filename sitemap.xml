@@ -2,6 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
 		<loc>https://www.georgerolston.com/</loc>
-		<lastmod>2026-11-21</lastmod>
+		<lastmod>2026-12-23</lastmod>
+	</url>
+	<url>
+		<loc>https://www.georgerolston.com/tools/</loc>
+		<lastmod>2026-12-23</lastmod>
+	</url>
+	<url>
+		<loc>https://www.georgerolston.com/tools/ip-lookup/</loc>
+		<lastmod>2026-12-23</lastmod>
+	</url>
+	<url>
+		<loc>https://www.georgerolston.com/tools/whois-rdap/</loc>
+		<lastmod>2026-12-23</lastmod>
+	</url>
+	<url>
+		<loc>https://www.georgerolston.com/tools/reverse-dns/</loc>
+		<lastmod>2026-12-23</lastmod>
+	</url>
+	<url>
+		<loc>https://www.georgerolston.com/tools/dnssec-check/</loc>
+		<lastmod>2026-12-23</lastmod>
+	</url>
+	<url>
+		<loc>https://www.georgerolston.com/tools/resolver-compare/</loc>
+		<lastmod>2026-12-23</lastmod>
+	</url>
+	<url>
+		<loc>https://www.georgerolston.com/tools/password-generator/</loc>
+		<lastmod>2026-12-23</lastmod>
+	</url>
+	<url>
+		<loc>https://www.georgerolston.com/tools/formatter/</loc>
+		<lastmod>2026-12-23</lastmod>
 	</url>
 </urlset>

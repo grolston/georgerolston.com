@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Resolver Comparison — George Rolston</title>
+	<meta name="description" content="Compare DNS answers from Google, Cloudflare, DNS.SB, Control D and AliDNS side by side over DNS-over-HTTPS to spot propagation differences." />
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#080c15" />
+	<link rel="canonical" href="https://www.georgerolston.com/tools/resolver-compare/" />
+	<link rel="icon" href="/favicon.ico" sizes="any" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Resolver Comparison — George Rolston" />
+	<meta property="og:description" content="Compare DNS answers from Google, Cloudflare, DNS.SB, Control D and AliDNS side by side over DNS-over-HTTPS to spot propagation differences." />
+	<meta property="og:url" content="https://www.georgerolston.com/tools/resolver-compare/" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="/tools/assets/tools.css" />
+</head>
+<body>
+	<div class="backdrop" aria-hidden="true"><div class="glow a"></div><div class="glow c"></div><div class="glow b"></div></div>
+
+	<header class="wrap topbar">
+		<a class="home" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />George Rolston</a>
+		<span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Resolver Comparison</span>
+	</header>
+
+	<main class="wrap">
+		<span class="badge">Network</span>
+		<h1>Resolver <span class="grad">Comparison</span></h1>
+		<p class="lead">Ask one DNS question of several public resolvers at once and see whether they agree. Handy for checking whether a record change has propagated, or why a site resolves for some people and not others.</p>
+		<noscript><p class="msg" data-state="warn">This tool runs entirely in your browser and needs JavaScript switched on.</p></noscript>
+		<section class="panel">
+			<form id="lookup" class="row" novalidate>
+				<div class="grow"><label for="q">Host name or IP address</label><input type="text" id="q" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. example.com" /></div>
+				<div class="fit" style="flex-basis:8rem"><label for="type">Record type</label><select id="type"><option selected>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>NS</option><option>TXT</option><option>SOA</option><option>CAA</option><option>SRV</option><option>PTR</option><option>DS</option><option>DNSKEY</option></select></div>
+				<div class="fit"><button class="btn primary" type="submit" id="go">Compare</button></div>
+			</form>
+		</section>
+		<div id="result"></div>
+
+		<section class="notes" aria-labelledby="limits">
+			<h2 id="limits">Limitations and privacy</h2>
+			<ul>
+				<li><strong>Only resolvers that accept browser requests are included:</strong> Google, Cloudflare, DNS.SB, Control D and AliDNS. Others, such as Quad9, OpenDNS, AdGuard and NextDNS, offer DNS-over-HTTPS but do not reliably allow web pages on other sites to call it, so they cannot be queried from here.</li>
+				<li><strong>This is not a worldwide propagation test.</strong> Each resolver answers from its location nearest to you. Someone on another continent may be served by different caches.</li>
+				<li><strong>AliDNS does not validate DNSSEC</strong>, so it can return an answer for a broken domain that the validating resolvers refuse. <strong>Differences are not always a problem.</strong> Content delivery networks and load balancers deliberately return different addresses per resolver or region. Record order is ignored when comparing.</li>
+				<li><strong>TTL is the time left in that resolver&rsquo;s cache</strong>, not the value configured on the record.</li>
+				<li><strong>Each resolver sees your IP address</strong> and the name you look up.</li>
+			</ul>
+		</section>
+	</main>
+
+	<footer class="wrap">
+		<ul class="more" id="more"><li><a href="/tools/">All tools</a></li></ul>
+		&copy; <span id="year">2026</span> George Rolston
+	</footer>
+
+	<script src="/tools/assets/tools.js"></script>
+	<script src="/tools/assets/resolver-compare.js"></script>
+</body>
+</html>
