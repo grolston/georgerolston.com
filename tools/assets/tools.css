@@ -199,6 +199,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 2rem; }
 .verdict strong { display: block; font-size: 1.05rem; }
 .verdict p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.93rem; }
 
+.ports { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.ports li { padding: 0.55rem 0.75rem; border: 1px solid color-mix(in srgb, var(--info) 40%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--info) 8%, transparent); min-width: 0; }
+.ports .n { display: block; font-family: var(--mono); font-size: 1.1rem; color: var(--text); }
+.ports .s { display: block; font-size: 0.78rem; color: var(--muted); }
+
 .flags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
 .flag { padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-left: 3px solid var(--s, var(--muted)); border-radius: 10px; background: rgba(255, 255, 255, 0.025); min-width: 0; }
 .flag .k { display: block; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
