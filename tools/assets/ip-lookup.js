@@ -27,6 +27,19 @@
 		[/\.archive\.org$/, 'Internet Archive'], [/\.qwant\.com$/, 'Qwantbot'], [/\.seznam\.cz$/, 'SeznamBot']
 	];
 
+	// Usual use of well-known ports. A label only: InternetDB does not say what is actually listening.
+	var SERVICES = {
+		20: 'FTP data', 21: 'FTP', 22: 'SSH', 23: 'Telnet', 25: 'SMTP', 53: 'DNS', 67: 'DHCP', 69: 'TFTP', 80: 'HTTP', 88: 'Kerberos',
+		110: 'POP3', 111: 'RPCbind', 123: 'NTP', 135: 'MS RPC', 137: 'NetBIOS', 139: 'NetBIOS', 143: 'IMAP', 161: 'SNMP', 179: 'BGP',
+		389: 'LDAP', 443: 'HTTPS', 445: 'SMB', 465: 'SMTPS', 500: 'IPsec IKE', 514: 'Syslog', 554: 'RTSP', 587: 'SMTP submission',
+		623: 'IPMI', 631: 'IPP printing', 636: 'LDAPS', 853: 'DNS over TLS', 873: 'rsync', 993: 'IMAPS', 995: 'POP3S', 1080: 'SOCKS proxy',
+		1194: 'OpenVPN', 1433: 'SQL Server', 1521: 'Oracle DB', 1701: 'L2TP', 1723: 'PPTP', 1883: 'MQTT', 1900: 'SSDP / UPnP', 2049: 'NFS',
+		2082: 'cPanel', 2083: 'cPanel TLS', 2086: 'WHM', 2087: 'WHM TLS', 2375: 'Docker API', 2376: 'Docker API TLS', 3128: 'HTTP proxy',
+		3306: 'MySQL', 3389: 'Remote Desktop', 4500: 'IPsec NAT-T', 5060: 'SIP', 5061: 'SIP TLS', 5432: 'PostgreSQL', 5672: 'AMQP',
+		5900: 'VNC', 5985: 'WinRM', 5986: 'WinRM TLS', 6379: 'Redis', 6443: 'Kubernetes API', 7547: 'TR-069', 8080: 'HTTP alternate',
+		8443: 'HTTPS alternate', 9200: 'Elasticsearch', 11211: 'Memcached', 27017: 'MongoDB', 51820: 'WireGuard'
+	};
+
 	var VPN_LIST = 'https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/vpn/ipv4.txt';
 	var vpnRanges = null;
 
@@ -171,7 +184,8 @@
 		]);
 		var abuser = anyOf([['IPLocate', pick(s.priv, function (v) { return v.privacy.is_abuser; })]]);
 		var bot = pick(s.ptr, function (v) { return v.bot; });
-		var ports = pick(s.shodan, function (v) { return v.none ? [] : (v.ports || []); });
+		var ports = pick(s.shodan, function (v) { return v.none ? [] : (v.ports || []).slice().sort(function (a, b) { return a - b; }); });
+		var unscanned = pick(s.shodan, function (v) { return !!v.none; }) === true;
 		var vulns = pick(s.shodan, function (v) { return v.none ? [] : (v.vulns || []); });
 
 		/* summary sentence */
@@ -211,8 +225,10 @@
 				: flag('Blocklists', listed.length > 1 ? 'bad' : listed.length ? 'warn' : 'ok', listed.length ? 'Listed on ' + listed.length : 'Not listed', answered + ' of ' + BLOCKLISTS.length + ' lists answered'),
 			boolFlag('Abuse reports', abuser, 'warn'),
 			ports === undefined ? flag('Open ports', 'wait', 'Checking…') : ports === null ? flag('Open ports', 'none', 'Unknown')
+				: unscanned ? flag('Open ports', 'none', 'No data', 'Not in Shodan’s records')
 				: flag('Open ports', ports.length ? 'info' : 'ok', ports.length ? String(ports.length) : 'None seen', ports.length ? ports.slice(0, 8).join(', ') + (ports.length > 8 ? '…' : '') : 'Per Shodan scans'),
 			vulns === undefined ? flag('Known vulnerabilities', 'wait', 'Checking…') : vulns === null ? flag('Known vulnerabilities', 'none', 'Unknown')
+				: unscanned ? flag('Known vulnerabilities', 'none', 'No data', 'Not in Shodan’s records')
 				: flag('Known vulnerabilities', vulns.length ? 'bad' : 'ok', vulns.length ? String(vulns.length) : 'None seen', 'Per Shodan scans')
 		);
 
@@ -229,11 +245,18 @@
 		]);
 		if (!network.children.length) network = el('p', { class: 'muted', text: s.geo === null || s.priv === null ? 'Checking…' : 'No network details available.' });
 
+		var openPorts = pending(s.shodan, function () {
+			if (unscanned) return el('p', { class: 'muted', text: 'Shodan has no record of this address. Either its scans found nothing listening, or it has not been scanned.' });
+			if (!ports.length) return el('p', { class: 'muted', text: 'Shodan knows this address but lists no open ports.' });
+			return el('ul', { class: 'ports' }, ports.map(function (p) {
+				return el('li', null, el('span', { class: 'n', text: String(p) }), el('span', { class: 's', text: SERVICES[p] || 'Other' }));
+			}));
+		});
+
 		var exposure = pending(s.shodan, function (v) {
-			if (v.none) return el('p', { class: 'muted', text: 'Shodan has no scan data for this address. Nothing was found listening when it was last scanned, or it has not been scanned.' });
+			if (v.none) return el('p', { class: 'muted', text: 'No Shodan record for this address.' });
 			function chips(list, state) { return el('span', { class: 'chips' }, list.map(function (x) { return GR.chip(String(x), state); })); }
 			return GR.kv([
-				['Open ports', v.ports && v.ports.length ? chips(v.ports, 'info') : 'None seen'],
 				['Tags', v.tags && v.tags.length ? chips(v.tags) : null],
 				['Hostnames', v.hostnames && v.hostnames.length ? v.hostnames.join(', ') : null],
 				['Software', v.cpes && v.cpes.length ? v.cpes.map(function (c) { return String(c).replace(/^cpe:\/[aoh]:/, '').replace(/:/g, ' '); }).join(', ') : null],
@@ -277,8 +300,9 @@
 			el('div', { class: 'verdict', 'data-state': level }, el('div', null, el('strong', { text: title }), el('p', { text: text }))),
 			flags,
 			el('div', { class: 'cards' },
+				card('Open ports' + (ports && ports.length ? ' (' + ports.length + ')' : ''), openPorts, 'Shodan InternetDB (weekly scan data, not a live scan)', true),
 				card('Network and location', network, 'ipquery.io, IPLocate, reverse DNS'),
-				card('Exposure', exposure, 'Shodan InternetDB (weekly scan data)'),
+				card('Software and vulnerabilities', exposure, 'Shodan InternetDB (weekly scan data)'),
 				card('Reputation', ip.version === 4 ? reputation : el('p', { class: 'muted', text: 'DNS blocklists and the Tor exit list only cover IPv4 addresses.' }), 'DNS blocklists queried over DNS-over-HTTPS'),
 				card('Registration', registration, 'RDAP from the regional internet registry'))
 		);
@@ -292,7 +316,7 @@
 		Promise.all([get('https://api.ipify.org?format=json'), get('https://api6.ipify.org?format=json')]).then(function (r) {
 			var v4 = r[0] && r[0].version === 4 ? r[0] : null, v6 = r[1] && r[1].version === 6 ? r[1] : null;
 			if (!v4 && !v6) {
-				mine.replaceChildren(GR.msg('warn', 'Could not detect your public IP. A content blocker or privacy extension may be stopping the request to ipify.org. You can still look up any address below.'));
+				mine.replaceChildren(GR.msg('warn', 'Could not detect your public IP. A content blocker or privacy extension may be stopping the request to ipify.org. You can still look up any address above.'));
 				return;
 			}
 			var target = el('div');
