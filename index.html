@@ -252,15 +252,12 @@
 
 		.links a:hover .arrow { transform: translate(2px, -2px); stroke: var(--gold); }
 
-		/* The featured project: one larger card with a stroke of gold down its edge */
+		/* The featured project: the same card as the rest, with a stroke of gold down its edge */
 		.feature { grid-template-columns: minmax(0, 1fr); }
 		.feature + nav .links { margin-top: 1rem; }
-		.feature a { gap: 1.25rem; padding: 1.35rem 1.5rem; }
 		.feature a::before { box-shadow: inset 7px 0 0 var(--gold); }
-		.feature .brand { width: 2.3rem; height: 2.3rem; color: var(--gold); }
-		.feature .label { font-size: 0.86rem; font-style: italic; color: var(--gold); }
-		.feature .name { font-size: 1.4rem; }
-		.feature .about { margin-top: 0.3rem; font-size: 0.95rem; line-height: 1.45; }
+		.feature .brand { color: var(--gold); }
+		.feature .label { margin-left: 0.5rem; font-weight: 400; font-style: italic; font-size: 0.86rem; color: var(--gold); white-space: nowrap; }
 
 		footer {
 			width: 100%;
@@ -292,7 +289,8 @@
 		@media (max-width: 34rem) {
 			main { padding-top: 3rem; }
 			.links { grid-template-columns: minmax(0, 1fr); margin-top: 2.25rem; }
-			.links .wide .handle { white-space: normal; }
+			.links .wide .handle, .feature .handle { white-space: normal; }
+			.feature .label { display: block; margin-left: 0; }
 		}
 
 		@media (prefers-reduced-motion: reduce) {
@@ -349,11 +347,7 @@
 		<section class="links feature" aria-labelledby="featured">
 			<a href="https://grolston.github.io/agent-registry/" rel="noopener">
 				<svg class="brand line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V3.500M5.500 7h13a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM8.800 12v1.500M15.200 12v1.500M9.500 16.500h5"/></svg>
-				<span class="text">
-					<span class="label" id="featured">Featured project</span>
-					<span class="name">Agent Registry</span>
-					<span class="about">AI review agents for GitHub pull requests. Each runs Claude on Amazon Bedrock with its own least-privilege IAM role.</span>
-				</span>
+				<span class="text"><span class="name">Agent Registry <span class="label" id="featured">Featured project</span></span><span class="handle">AI pull request review agents running Claude on Amazon Bedrock</span></span>
 				<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
 			</a>
 		</section>
@@ -361,6 +355,13 @@
 		<!-- Brand icons: Font Awesome Free (CC BY 4.0), fontawesome.com -->
 		<nav aria-label="Profiles">
 			<ul class="links">
+				<li class="wide">
+					<a href="/tools/">
+						<svg class="brand line" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.300a4 4 0 0 0-5.200 5.200L3.800 17.200a1.800 1.800 0 0 0 0 2.500l.5.5a1.800 1.800 0 0 0 2.500 0l5.700-5.700a4 4 0 0 0 5.200-5.200l-2.600 2.600-2.300-.7-.7-2.300z"/></svg>
+						<span class="text"><span class="name">Utilities &amp; Tools</span><span class="handle">IP lookup, DNS checks, password generator and more</span></span>
+						<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+					</a>
+				</li>
 				<li>
 					<a href="https://github.com/grolston" rel="me noopener">
 						<svg class="brand" viewBox="0 0 496 512" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 448)" d="M165.9 50.5996c0 -2 -2.30078 -3.59961 -5.2002 -3.59961c-3.2998 -0.299805 -5.60059 1.2998 -5.60059 3.59961c0 2 2.30078 3.60059 5.2002 3.60059c3 0.299805 5.60059 -1.2998 5.60059 -3.60059zM134.8 55.0996c0.700195 2 3.60059 3 6.2002 2.30078 c3 -0.900391 4.90039 -3.2002 4.2998 -5.2002c-0.599609 -2 -3.59961 -3 -6.2002 -2c-3 0.599609 -5 2.89941 -4.2998 4.89941zM179 56.7998c2.90039 0.299805 5.59961 -1 5.90039 -2.89941c0.299805 -2 -1.7002 -3.90039 -4.60059 -4.60059 c-3 -0.700195 -5.59961 0.600586 -5.89941 2.60059c-0.300781 2.2998 1.69922 4.19922 4.59961 4.89941zM244.8 440c138.7 0 251.2 -105.3 251.2 -244c0 -110.9 -67.7998 -205.8 -167.8 -239c-12.7002 -2.2998 -17.2998 5.59961 -17.2998 12.0996 c0 8.2002 0.299805 49.9004 0.299805 83.6006c0 23.5 -7.7998 38.5 -17 46.3994c55.8994 6.30078 114.8 14 114.8 110.5c0 27.4004 -9.7998 41.2002 -25.7998 58.9004c2.59961 6.5 11.0996 33.2002 -2.60059 67.9004c-20.8994 6.59961 -69 -27 -69 -27 c-20 5.59961 -41.5 8.5 -62.7998 8.5s-42.7998 -2.90039 -62.7998 -8.5c0 0 -48.0996 33.5 -69 27c-13.7002 -34.6006 -5.2002 -61.4004 -2.59961 -67.9004c-16 -17.5996 -23.6006 -31.4004 -23.6006 -58.9004c0 -96.1992 56.4004 -104.3 112.3 -110.5 c-7.19922 -6.59961 -13.6992 -17.6992 -16 -33.6992c-14.2998 -6.60059 -51 -17.7002 -72.8994 20.8994c-13.7002 23.7998 -38.6006 25.7998 -38.6006 25.7998c-24.5 0.300781 -1.59961 -15.3994 -1.59961 -15.3994c16.4004 -7.5 27.7998 -36.6006 27.7998 -36.6006 c14.7002 -44.7998 84.7002 -29.7998 84.7002 -29.7998c0 -21 0.299805 -55.2002 0.299805 -61.3994c0 -6.5 -4.5 -14.4004 -17.2998 -12.1006c-99.7002 33.4004 -169.5 128.3 -169.5 239.2c0 138.7 106.1 244 244.8 244zM97.2002 95.0996 c1.2998 1.30078 3.59961 0.600586 5.2002 -1c1.69922 -1.89941 2 -4.19922 0.699219 -5.19922c-1.2998 -1.30078 -3.59961 -0.600586 -5.19922 1c-1.7002 1.89941 -2 4.19922 -0.700195 5.19922zM86.4004 103.2c0.699219 1 2.2998 1.2998 4.2998 0.700195 c2 -1 3 -2.60059 2.2998 -3.90039c-0.700195 -1.40039 -2.7002 -1.7002 -4.2998 -0.700195c-2 1 -3 2.60059 -2.2998 3.90039zM118.8 67.5996c1.2998 1.60059 4.2998 1.30078 6.5 -1c2 -1.89941 2.60059 -4.89941 1.2998 -6.19922 c-1.2998 -1.60059 -4.19922 -1.30078 -6.5 1c-2.2998 1.89941 -2.89941 4.89941 -1.2998 6.19922zM107.4 82.2998c1.59961 1.2998 4.19922 0.299805 5.59961 -2c1.59961 -2.2998 1.59961 -4.89941 0 -6.2002c-1.2998 -1 -4 0 -5.59961 2.30078 c-1.60059 2.2998 -1.60059 4.89941 0 5.89941z"/></svg>
@@ -387,13 +388,6 @@
 						<svg class="brand" viewBox="0 0 448 512" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 448)" d="M100.28 0h-92.8799v299.1h92.8799v-299.1zM53.79 339.9c-29.7002 0 -53.79 24.5996 -53.79 54.2998c0 29.6914 24.0977 53.79 53.79 53.79s53.79 -24.0986 53.79 -53.79c0 -29.7002 -24.0996 -54.2998 -53.79 -54.2998zM447.9 0h-92.6807v145.6 c0 34.7002 -0.700195 79.2002 -48.29 79.2002c-48.29 0 -55.6895 -37.7002 -55.6895 -76.7002v-148.1h-92.7803v299.1h89.0801v-40.7998h1.2998c12.4004 23.5 42.6904 48.2998 87.8799 48.2998c94 0 111.28 -61.8994 111.28 -142.3v-164.3h-0.0996094z"/></svg>
 						<span class="text"><span class="name">LinkedIn</span><span class="handle">in/george-rolston</span></span>
 						<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-					</a>
-				</li>
-				<li class="wide">
-					<a href="/tools/">
-						<svg class="brand line" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.300a4 4 0 0 0-5.200 5.200L3.800 17.200a1.800 1.800 0 0 0 0 2.500l.5.5a1.800 1.800 0 0 0 2.500 0l5.700-5.700a4 4 0 0 0 5.200-5.200l-2.600 2.600-2.300-.7-.7-2.300z"/></svg>
-						<span class="text"><span class="name">Utilities &amp; Tools</span><span class="handle">IP lookup, DNS checks, password generator and more</span></span>
-						<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
 					</a>
 				</li>
 			</ul>
